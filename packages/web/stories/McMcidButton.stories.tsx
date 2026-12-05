@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { McMcidButton } from '@/registry/ui/mc-mcid-button';
 
 const meta: Meta<typeof McMcidButton> = {
