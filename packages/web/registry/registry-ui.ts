@@ -200,6 +200,20 @@ export const ui: Registry['items'] = [
     dependencies: ['@base-ui/react', 'lucide-react'],
   },
   {
+    name: 'mc-mcid-button',
+    type: 'registry:ui',
+    title: 'Micro Club MCID Button',
+    description: 'A Sign in with MCID button for Micro Club UI',
+    files: [
+      {
+        path: 'ui/mc-mcid-button.tsx',
+        type: 'registry:ui',
+      },
+    ],
+    dependencies: ['class-variance-authority'],
+    registryDependencies: [`${REGISTRY_URL}/r/mc-button.json`],
+  },
+  {
     name: 'mc-dialog',
     type: 'registry:ui',
     title: 'Micro Club Dialog',

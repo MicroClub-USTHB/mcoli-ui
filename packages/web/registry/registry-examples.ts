@@ -16,6 +16,58 @@ export const examples: Registry['items'] = [
     registryDependencies: [`${REGISTRY_URL}/r/mc-button.json`],
   },
   {
+    name: 'mc-mcid-button-demo',
+    type: 'registry:example',
+    title: 'Micro Club MCID Button Demo',
+    description: 'Demo for Micro Club MCID Button',
+    files: [
+      {
+        path: 'examples/mc-mcid-button/mc-mcid-button-demo.tsx',
+        type: 'registry:example',
+      },
+    ],
+    registryDependencies: [`${REGISTRY_URL}/r/mc-mcid-button.json`],
+  },
+  {
+    name: 'mc-mcid-button-appearances-demo',
+    type: 'registry:example',
+    title: 'Micro Club MCID Button Appearances Demo',
+    description: 'Appearances demo for Micro Club MCID Button',
+    files: [
+      {
+        path: 'examples/mc-mcid-button/mc-mcid-button-appearances-demo.tsx',
+        type: 'registry:example',
+      },
+    ],
+    registryDependencies: [`${REGISTRY_URL}/r/mc-mcid-button.json`],
+  },
+  {
+    name: 'mc-mcid-button-labels-demo',
+    type: 'registry:example',
+    title: 'Micro Club MCID Button Labels Demo',
+    description: 'Labels demo for Micro Club MCID Button',
+    files: [
+      {
+        path: 'examples/mc-mcid-button/mc-mcid-button-labels-demo.tsx',
+        type: 'registry:example',
+      },
+    ],
+    registryDependencies: [`${REGISTRY_URL}/r/mc-mcid-button.json`],
+  },
+  {
+    name: 'mc-mcid-button-sizes-demo',
+    type: 'registry:example',
+    title: 'Micro Club MCID Button Sizes Demo',
+    description: 'Sizes demo for Micro Club MCID Button',
+    files: [
+      {
+        path: 'examples/mc-mcid-button/mc-mcid-button-sizes-demo.tsx',
+        type: 'registry:example',
+      },
+    ],
+    registryDependencies: [`${REGISTRY_URL}/r/mc-mcid-button.json`],
+  },
+  {
     name: 'mc-input-demo',
     type: 'registry:example',
     title: 'Micro Club Input Demo',

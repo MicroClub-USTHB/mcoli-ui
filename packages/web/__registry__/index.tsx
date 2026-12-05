@@ -2420,6 +2420,19 @@ export const Index: Record<string, any> = {
       },
     ],
   },
+  'mc-mcid-button': {
+    name: 'mc-mcid-button',
+    description: 'A Sign in with MCID button for Micro Club UI',
+    type: 'registry:ui',
+    files: [
+      {
+        path: 'registry/ui/mc-mcid-button.tsx',
+        content:
+          "'use client';\n\nimport * as React from 'react';\nimport { cva } from 'class-variance-authority';\n\nimport { cn } from '@/lib/utils';\nimport { McButton, type McButtonProps } from '@/registry/ui/mc-button';\n\n// Each appearance overrides every state of McButton's primary variant, so the button keeps\n// McButton's sizes, focus ring, loading and disabled handling but takes its own colors.\n// --mcid-accent colors the middle arc of the mark.\nconst mcidButtonVariants = cva('[&_[data-slot=leading-icon]]:size-[1.125em]', {\n  variants: {\n    appearance: {\n      filled:\n        'bg-foreground text-background [--mcid-accent:var(--secondary)] hover:bg-foreground/90 hover:text-background active:bg-foreground/90 active:text-background active:ring-4 active:ring-ring/40',\n      primary:\n        'bg-primary text-primary-foreground [--mcid-accent:var(--secondary)] hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground active:ring-4 active:ring-secondary',\n      outline:\n        'border-border bg-background text-foreground [--mcid-accent:var(--primary)] hover:bg-surface hover:text-foreground active:bg-surface active:text-foreground active:ring-4 active:ring-secondary',\n    },\n  },\n  defaultVariants: {\n    appearance: 'filled',\n  },\n});\n\nconst MCID_LABELS = {\n  signin: 'Sign in with MCID',\n  signup: 'Sign up with MCID',\n  continue: 'Continue with MCID',\n} as const;\n\n/** The MCID fingerprint mark. The outer arc and core follow the text color. */\nfunction McidMark({ className, ...props }: React.ComponentProps<'svg'>) {\n  const stroke = {\n    strokeWidth: 12,\n    strokeLinecap: 'round' as const,\n    strokeLinejoin: 'round' as const,\n  };\n  return (\n    <svg\n      data-slot=\"mcid-mark\"\n      xmlns=\"http://www.w3.org/2000/svg\"\n      viewBox=\"0 0 120 120\"\n      fill=\"none\"\n      aria-hidden=\"true\"\n      className={cn('size-full', className)}\n      {...props}\n    >\n      <path\n        d=\"M 38 100 A 22 22 0 0 1 16 78 V 60 A 44 44 0 0 1 104 60 V 78 A 22 22 0 0 1 82 100\"\n        stroke=\"currentColor\"\n        {...stroke}\n      />\n      <path\n        d=\"M 38 82 V 60 A 22 22 0 0 1 82 60 V 82\"\n        stroke=\"var(--mcid-accent, currentColor)\"\n        {...stroke}\n      />\n      <path d=\"M 60 56 V 100\" stroke=\"currentColor\" {...stroke} />\n    </svg>\n  );\n}\n\nexport interface McMcidButtonProps extends Omit<\n  McButtonProps,\n  'variant' | 'icon' | 'iconDefinition' | 'destructive'\n> {\n  /** `filled` contrasts with the page, `primary` uses the theme color, `outline` is the quiet one. */\n  appearance?: 'filled' | 'primary' | 'outline';\n  /** Which standard label to show. Pass children instead to use your own wording. */\n  text?: keyof typeof MCID_LABELS;\n}\n\nfunction McMcidButton({\n  className,\n  appearance,\n  text = 'signin',\n  children,\n  ...props\n}: McMcidButtonProps) {\n  return (\n    <McButton\n      data-slot=\"mcid-button\"\n      icon=\"leading\"\n      iconDefinition={<McidMark />}\n      className={cn(mcidButtonVariants({ appearance }), className)}\n      {...props}\n    >\n      {children ?? MCID_LABELS[text]}\n    </McButton>\n  );\n}\n\nexport { McMcidButton, McidMark, mcidButtonVariants };\n",
+        type: 'registry:ui',
+      },
+    ],
+  },
   'mc-dialog': {
     name: 'mc-dialog',
     description: 'A dialog component for Micro Club UI',
@@ -2721,6 +2734,78 @@ export const Index: Record<string, any> = {
     component: React.lazy(() => import('@/registry/examples/mc-button-demo.tsx')),
     source:
       "import { McButton } from '../ui/mc-button';\n\nexport default function McButtonDemo() {\n  return <McButton>Button</McButton>;\n}\n",
+  },
+  'mc-mcid-button-demo': {
+    name: 'mc-mcid-button-demo',
+    description: 'Demo for Micro Club MCID Button',
+    type: 'registry:example',
+    files: [
+      {
+        path: 'registry/examples/mc-mcid-button/mc-mcid-button-demo.tsx',
+        content:
+          "import { McMcidButton } from '../../ui/mc-mcid-button';\n\nexport default function McMcidButtonDemo() {\n  return <McMcidButton />;\n}\n",
+        type: 'registry:example',
+      },
+    ],
+    component: React.lazy(
+      () => import('@/registry/examples/mc-mcid-button/mc-mcid-button-demo.tsx')
+    ),
+    source:
+      "import { McMcidButton } from '../../ui/mc-mcid-button';\n\nexport default function McMcidButtonDemo() {\n  return <McMcidButton />;\n}\n",
+  },
+  'mc-mcid-button-appearances-demo': {
+    name: 'mc-mcid-button-appearances-demo',
+    description: 'Appearances demo for Micro Club MCID Button',
+    type: 'registry:example',
+    files: [
+      {
+        path: 'registry/examples/mc-mcid-button/mc-mcid-button-appearances-demo.tsx',
+        content:
+          'import { McMcidButton } from \'../../ui/mc-mcid-button\';\n\nexport default function McMcidButtonAppearancesDemo() {\n  return (\n    <div className="flex flex-wrap items-center gap-3">\n      <McMcidButton appearance="filled" />\n      <McMcidButton appearance="primary" />\n      <McMcidButton appearance="outline" />\n    </div>\n  );\n}\n',
+        type: 'registry:example',
+      },
+    ],
+    component: React.lazy(
+      () => import('@/registry/examples/mc-mcid-button/mc-mcid-button-appearances-demo.tsx')
+    ),
+    source:
+      'import { McMcidButton } from \'../../ui/mc-mcid-button\';\n\nexport default function McMcidButtonAppearancesDemo() {\n  return (\n    <div className="flex flex-wrap items-center gap-3">\n      <McMcidButton appearance="filled" />\n      <McMcidButton appearance="primary" />\n      <McMcidButton appearance="outline" />\n    </div>\n  );\n}\n',
+  },
+  'mc-mcid-button-labels-demo': {
+    name: 'mc-mcid-button-labels-demo',
+    description: 'Labels demo for Micro Club MCID Button',
+    type: 'registry:example',
+    files: [
+      {
+        path: 'registry/examples/mc-mcid-button/mc-mcid-button-labels-demo.tsx',
+        content:
+          'import { McMcidButton } from \'../../ui/mc-mcid-button\';\n\nexport default function McMcidButtonLabelsDemo() {\n  return (\n    <div className="flex flex-wrap items-center gap-3">\n      <McMcidButton text="signin" />\n      <McMcidButton text="signup" />\n      <McMcidButton text="continue" />\n      <McMcidButton appearance="outline" isLoading>\n        Signing in\n      </McMcidButton>\n    </div>\n  );\n}\n',
+        type: 'registry:example',
+      },
+    ],
+    component: React.lazy(
+      () => import('@/registry/examples/mc-mcid-button/mc-mcid-button-labels-demo.tsx')
+    ),
+    source:
+      'import { McMcidButton } from \'../../ui/mc-mcid-button\';\n\nexport default function McMcidButtonLabelsDemo() {\n  return (\n    <div className="flex flex-wrap items-center gap-3">\n      <McMcidButton text="signin" />\n      <McMcidButton text="signup" />\n      <McMcidButton text="continue" />\n      <McMcidButton appearance="outline" isLoading>\n        Signing in\n      </McMcidButton>\n    </div>\n  );\n}\n',
+  },
+  'mc-mcid-button-sizes-demo': {
+    name: 'mc-mcid-button-sizes-demo',
+    description: 'Sizes demo for Micro Club MCID Button',
+    type: 'registry:example',
+    files: [
+      {
+        path: 'registry/examples/mc-mcid-button/mc-mcid-button-sizes-demo.tsx',
+        content:
+          'import { McMcidButton } from \'../../ui/mc-mcid-button\';\n\nexport default function McMcidButtonSizesDemo() {\n  return (\n    <div className="flex flex-wrap items-center gap-3">\n      <McMcidButton size="sm" />\n      <McMcidButton size="md" />\n      <McMcidButton size="lg" />\n      <McMcidButton size="xl" />\n    </div>\n  );\n}\n',
+        type: 'registry:example',
+      },
+    ],
+    component: React.lazy(
+      () => import('@/registry/examples/mc-mcid-button/mc-mcid-button-sizes-demo.tsx')
+    ),
+    source:
+      'import { McMcidButton } from \'../../ui/mc-mcid-button\';\n\nexport default function McMcidButtonSizesDemo() {\n  return (\n    <div className="flex flex-wrap items-center gap-3">\n      <McMcidButton size="sm" />\n      <McMcidButton size="md" />\n      <McMcidButton size="lg" />\n      <McMcidButton size="xl" />\n    </div>\n  );\n}\n',
   },
   'mc-input-demo': {
     name: 'mc-input-demo',
