@@ -2520,6 +2520,20 @@
       "type": "registry:ui"
     },
     {
+      "name": "mc-mcid-button",
+      "title": "Micro Club MCID Button",
+      "description": "A Sign in with MCID button for Micro Club UI",
+      "dependencies": ["class-variance-authority"],
+      "registryDependencies": ["https://mcoli-ui.microclub.info/r/mc-button.json"],
+      "files": [
+        {
+          "path": "registry/ui/mc-mcid-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "mc-dialog",
       "title": "Micro Club Dialog",
       "description": "A dialog component for Micro Club UI",
