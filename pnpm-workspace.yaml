@@ -9,3 +9,5 @@ allowBuilds:
 overrides:
   # GHSA: zod <4.6.6 can exhaust memory (pulled in by @google/design.md).
   'zod@>=4 <4.6.6': '^4.6.6'
+  # GHSA: glob <14.0.6 and its minimatch (pulled in by Storybook's react-docgen plugin).
+  'glob@>=13 <14.0.6': '^14.0.6'
