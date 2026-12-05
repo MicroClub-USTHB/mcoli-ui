@@ -147,8 +147,7 @@ jobs:
       - run: pnpm build-storybook
 
       - name: Publish to Chromatic
-        # Pinned: CLI v18.17.0 (pulled by @latest) times out verifying our Storybook; v18.15.3 passes.
-        uses: chromaui/action@v18.15.3
+        uses: chromaui/action@latest
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           storybookBuildDir: ./packages/web/storybook-static
