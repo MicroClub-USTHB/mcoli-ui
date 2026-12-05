@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { McSkeleton } from '@/registry/ui/mc-skeleton';
 
 type SkeletonStoryArgs = ComponentProps<typeof McSkeleton>;

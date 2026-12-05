@@ -72,6 +72,8 @@ function McSidebarProvider({
         .split('; ')
         .find((entry) => entry.startsWith(`${SIDEBAR_COOKIE_NAME}=`));
       if (cookie) {
+        // The cookie is only readable after hydration, so the stored state is applied here.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         _setOpen(cookie.split('=')[1] === 'true');
       }
     }

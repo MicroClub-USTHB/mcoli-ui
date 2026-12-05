@@ -3,16 +3,13 @@
 import * as React from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useMounted } from '@/components/landing/primitives';
 import { cn } from '@/lib/utils';
 import { withViewTransition } from '@/lib/view-transition';
 
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   // Prevent layout shift/hydration mismatch during SSR
   if (!mounted) {

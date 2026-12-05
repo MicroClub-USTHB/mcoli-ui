@@ -7,10 +7,15 @@ import { Check, Copy } from 'lucide-react';
 import type { ThemePalette } from '@/components/ColorThemeProvider';
 import { cn } from '@/lib/utils';
 
+const subscribeNoop = () => () => {};
+
+/** False during SSR and hydration, true once running in the browser. */
 export function useMounted() {
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
-  return mounted;
+  return React.useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false
+  );
 }
 
 /**

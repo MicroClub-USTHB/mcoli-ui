@@ -44,13 +44,7 @@ const McBadgeVariants = cva(
 
 type BadgeSize = 'sm' | 'md' | 'lg';
 type BadgeKind =
-  | 'dot-start'
-  | 'dot-end'
-  | 'image-start'
-  | 'image-end'
-  | 'icon-start'
-  | 'icon-end'
-  | 'only';
+  'dot-start' | 'dot-end' | 'image-start' | 'image-end' | 'icon-start' | 'icon-end' | 'only';
 
 // Figma paddings minus the 1px border, because Figma strokes sit inside the box.
 const McBadgePadding: Record<BadgeSize, Record<BadgeKind, string>> = {

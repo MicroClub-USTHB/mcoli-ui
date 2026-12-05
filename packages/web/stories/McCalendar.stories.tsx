@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import React from 'react';
 import type { DateRange } from 'react-day-picker';
 import { McCalendar, McDatePicker } from '@/registry/ui/mc-calendar';

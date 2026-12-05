@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { McButton } from '@/registry/ui/mc-button';
 import { ArrowRight, Plus, Mail } from 'lucide-react';
 

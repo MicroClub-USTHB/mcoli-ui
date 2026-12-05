@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import { McHoverCard, McHoverCardContent, McHoverCardTrigger } from '@/registry/ui/mc-hover-card';
 

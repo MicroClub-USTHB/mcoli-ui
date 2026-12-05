@@ -7,11 +7,7 @@ import { CheckIcon, ChevronDownIcon, ChevronUpIcon, SearchIcon } from 'lucide-re
 import { cn } from '@/lib/utils';
 
 export type McSelectVariant =
-  | 'default'
-  | 'icon-leading'
-  | 'avatar-leading'
-  | 'dot-leading'
-  | 'search';
+  'default' | 'icon-leading' | 'avatar-leading' | 'dot-leading' | 'search';
 
 const McSelect = SelectPrimitive.Root;
 

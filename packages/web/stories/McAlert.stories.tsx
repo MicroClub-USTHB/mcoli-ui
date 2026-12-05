@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { McAlert } from '@/registry/ui/mc-alert';
 
 const meta: Meta<typeof McAlert> = {

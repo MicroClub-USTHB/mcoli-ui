@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { McSwitch } from '@/registry/ui/mc-switch';
 
 const meta: Meta<typeof McSwitch> = {

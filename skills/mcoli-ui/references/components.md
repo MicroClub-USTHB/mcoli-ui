@@ -21,6 +21,7 @@ Install with `npx mcoli-ui add <name>`. Files land in `components/ui/<name>.tsx`
 | `mc-tabs`            | A tabs component for Micro Club UI                                                |
 | `mc-breadcrumb`      | A breadcrumb component for Micro Club UI                                          |
 | `mc-pagination`      | A pagination component for Micro Club UI                                          |
+| `mc-mcid-button`     | A Sign in with MCID button for Micro Club UI                                      |
 | `mc-dialog`          | A dialog component for Micro Club UI                                              |
 | `mc-alert-dialog`    | An alert dialog component for Micro Club UI                                       |
 | `mc-alert`           | An alert component for Micro Club UI                                              |

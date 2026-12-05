@@ -1,5 +1,5 @@
 import * as React from 'react';
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { McCard, McCardContent, McCardFooter, McCardHeader } from '@/registry/ui/mc-card';
 import { McButton } from '@/registry/ui/mc-button';
 
