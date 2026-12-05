@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
-import { useEffect, useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { useState } from 'react';
 import { McSidebarDemoLayout } from '@/registry/examples/mc-sidebar-demo';
 import { McSidebar, McSidebarProvider } from '@/registry/ui/mc-sidebar';
 
@@ -49,10 +49,6 @@ type Story = StoryObj<SidebarStoryArgs>;
 function SidebarScenario({ side, variant, collapsible, open: openArg }: SidebarStoryArgs) {
   const [open, setOpen] = useState(openArg);
 
-  useEffect(() => {
-    setOpen(openArg);
-  }, [openArg]);
-
   return (
     <McSidebarProvider
       open={open}
@@ -65,29 +61,29 @@ function SidebarScenario({ side, variant, collapsible, open: openArg }: SidebarS
 }
 
 export const Playground: Story = {
-  render: (args) => <SidebarScenario {...args} />,
+  render: (args) => <SidebarScenario key={String(args.open)} {...args} />,
 };
 
 export const Expanded: Story = {
   parameters: { controls: { exclude: ['open'] } },
   args: { open: true },
-  render: (args) => <SidebarScenario {...args} />,
+  render: (args) => <SidebarScenario key={String(args.open)} {...args} />,
 };
 
 export const Collapsed: Story = {
   parameters: { controls: { exclude: ['open'] } },
   args: { open: false },
-  render: (args) => <SidebarScenario {...args} />,
+  render: (args) => <SidebarScenario key={String(args.open)} {...args} />,
 };
 
 export const RightSide: Story = {
   parameters: { controls: { exclude: ['side'] } },
   args: { side: 'right' },
-  render: (args) => <SidebarScenario {...args} />,
+  render: (args) => <SidebarScenario key={String(args.open)} {...args} />,
 };
 
 export const Offcanvas: Story = {
   parameters: { controls: { exclude: ['collapsible'] } },
   args: { collapsible: 'offcanvas' },
-  render: (args) => <SidebarScenario {...args} />,
+  render: (args) => <SidebarScenario key={String(args.open)} {...args} />,
 };

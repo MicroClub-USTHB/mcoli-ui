@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { ArrowRight, ArrowUp, Plus, X } from 'lucide-react';
 import { Fragment, type ComponentProps } from 'react';
 import { McBadge, McBadgeDot, McBadgeGroup, McBadgeGroupText } from '@/registry/ui/mc-badge';

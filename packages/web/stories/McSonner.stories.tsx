@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import McSonner, { toast } from '@/registry/ui/mc-sonner';
 
 interface ToastStoryArgs {

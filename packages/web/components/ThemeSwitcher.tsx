@@ -10,6 +10,7 @@ import {
   McDropdownMenuItem,
   McDropdownMenuTrigger,
 } from '@/registry/ui/mc-dropdown-menu';
+import { useMounted } from '@/components/landing/primitives';
 import { cn } from '@/lib/utils';
 
 const themes: { name: string; value: ThemePalette; color: string }[] = [
@@ -22,11 +23,7 @@ const themes: { name: string; value: ThemePalette; color: string }[] = [
 
 export function ThemeSwitcher() {
   const { colorTheme, setColorTheme } = useColorTheme();
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   return (
     <McDropdownMenu>

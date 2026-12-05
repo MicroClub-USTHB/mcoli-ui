@@ -70,16 +70,20 @@ const TYPE_MS = 32;
 const LINE_MS = 420;
 const HOLD_MS = 2600;
 
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+
+function subscribeReducedMotion(onChange: () => void) {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  mq.addEventListener('change', onChange);
+  return () => mq.removeEventListener('change', onChange);
+}
+
 function usePrefersReducedMotion() {
-  const [reduced, setReduced] = React.useState(false);
-  React.useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReduced(mq.matches);
-    const onChange = () => setReduced(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, []);
-  return reduced;
+  return React.useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION_QUERY).matches,
+    () => false
+  );
 }
 
 export function HowItWorks() {
@@ -115,6 +119,8 @@ export function HowItWorks() {
     if (reducedMotion || !inView) return;
     if (tick >= total + HOLD_MS) {
       if (paused) return;
+      // Timer-driven state machine: advancing here is the effect's purpose.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setActive((a) => (a + 1) % steps.length);
       setTick(0);
       return;

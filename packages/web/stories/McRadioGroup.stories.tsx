@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import * as React from 'react';
 import { McRadioGroup, McRadioGroupItem } from '@/registry/ui/mc-radio-group';
 

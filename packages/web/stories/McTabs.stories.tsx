@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { McTabs, McTabsList, McTabsPanel, McTabsTrigger } from '../registry/ui/mc-tabs';
 
 const meta: Meta<typeof McTabs> = {

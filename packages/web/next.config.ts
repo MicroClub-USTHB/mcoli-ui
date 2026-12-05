@@ -7,6 +7,9 @@ const withMDX = createMDX();
 const noindex = [{ key: 'X-Robots-Tag', value: 'noindex' }];
 
 const nextConfig: NextConfig = {
+  // The repo keeps its own AGENTS.md; stop `next dev` from writing one into packages/web.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   // Self-contained server in .next/standalone for the Docker image (see Dockerfile).
   output: 'standalone',
   // pnpm workspace: trace from the repo root so hoisted dependencies are copied too.

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { MoreHorizontalIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {

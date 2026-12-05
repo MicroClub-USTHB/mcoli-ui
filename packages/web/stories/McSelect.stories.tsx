@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { UserIcon } from 'lucide-react';
 
 import {
@@ -90,7 +90,6 @@ const meta: Meta<{ showLabel: boolean }> = {
     showLabel: {
       control: 'boolean',
       description: 'Affiche ou masque le label au-dessus du trigger',
-      defaultValue: false,
     },
   },
   args: {
