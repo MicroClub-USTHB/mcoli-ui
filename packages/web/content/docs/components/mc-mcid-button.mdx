@@ -1,0 +1,134 @@
+---
+title: MC MCID Button
+description: A Sign in with MCID button, ready for your login screen.
+---
+
+## Overview
+
+The `mc-mcid-button` is a sign-in button for MCID, Micro Club's account service, in the style of "Sign in with Google" and "Sign in with Apple" buttons.
+It builds on `mc-button`, so it keeps its sizes, focus ring, loading and disabled states, and takes its colors from the installed theme. The MCID mark follows the text color, with its middle arc in the theme's accent.
+
+The button only renders the control. Start the MCID sign-in flow from its `onClick`, or render it as a link to your authorize URL.
+
+## Preview
+
+<Tabs items={['preview', 'code']}>
+  <Tab>
+    <ComponentPreview name="mc-mcid-button-demo" />
+  </Tab>
+  <Tab>
+    <ComponentSource name="mc-mcid-button-demo" />
+  </Tab>
+</Tabs>
+
+## Add to Your Project
+
+Deploy the `mc-mcid-button` directly to your `components/ui` directory. It also installs `mc-button`:
+
+<Tabs items={['npm', 'pnpm', 'yarn', 'bun']}>
+  <Tab value="npm">npx mcoli-ui@latest add mc-mcid-button</Tab>
+  <Tab value="pnpm">pnpm dlx mcoli-ui@latest add mc-mcid-button</Tab>
+  <Tab value="yarn">yarn dlx mcoli-ui@latest add mc-mcid-button</Tab>
+  <Tab value="bun">bunx mcoli-ui@latest add mc-mcid-button</Tab>
+</Tabs>
+
+### Manual Setup
+
+If you prefer manual control:
+
+<Steps>
+
+<Step>Add `mc-button`</Step>
+
+Follow the [MC Button](/docs/components/mc-button) setup first.
+
+<Step>Copy the source code</Step>
+
+<ComponentSource name="mc-mcid-button" />
+
+<Step>Adjust import paths</Step>
+
+Ensure your `@/lib/utils` and `mc-button` imports point to the right files.
+
+</Steps>
+
+## Usage
+
+```tsx
+import { McMcidButton } from '@/components/ui/mc-mcid-button';
+
+export default function Login() {
+  return <McMcidButton onClick={() => signIn('mcid')} />;
+}
+```
+
+As a link to your authorize endpoint:
+
+```tsx
+<McMcidButton render={<a href="/api/auth/mcid" />} nativeButton={false} />
+```
+
+## Examples
+
+### Appearances
+
+`filled` contrasts with the page and is the default. `primary` uses the theme color, and `outline` suits pages with several sign-in options.
+
+<Tabs items={['preview', 'code']}>
+  <Tab>
+    <ComponentPreview name="mc-mcid-button-appearances-demo" />
+  </Tab>
+  <Tab>
+    <ComponentSource name="mc-mcid-button-appearances-demo" />
+  </Tab>
+</Tabs>
+
+### Labels
+
+`text` picks one of the standard labels: `signin`, `signup` or `continue`. Pass children to use your own wording, for example a translation. `isLoading` replaces the mark with a spinner and disables the button.
+
+<Tabs items={['preview', 'code']}>
+  <Tab>
+    <ComponentPreview name="mc-mcid-button-labels-demo" />
+  </Tab>
+  <Tab>
+    <ComponentSource name="mc-mcid-button-labels-demo" />
+  </Tab>
+</Tabs>
+
+### Sizes
+
+The same four sizes as `mc-button`. The mark scales with the text.
+
+<Tabs items={['preview', 'code']}>
+  <Tab>
+    <ComponentPreview name="mc-mcid-button-sizes-demo" />
+  </Tab>
+  <Tab>
+    <ComponentSource name="mc-mcid-button-sizes-demo" />
+  </Tab>
+</Tabs>
+
+## Accessibility
+
+- The label names the button, and the mark is hidden from assistive technology.
+- Keep the MCID name in custom labels so people know which account they sign in with.
+- Disabled and loading buttons cannot be focused or clicked.
+
+## API Reference
+
+### `McMcidButton`
+
+Accepts every `McButton` prop except `variant`, `icon`, `iconDefinition` and `destructive`, plus:
+
+| Prop         | Type                                 | Default     | Description                                           |
+| ------------ | ------------------------------------ | ----------- | ----------------------------------------------------- |
+| `appearance` | `"filled" \| "primary" \| "outline"` | `"filled"`  | Color style of the button.                            |
+| `text`       | `"signin" \| "signup" \| "continue"` | `"signin"`  | Standard label. Ignored when children are passed.     |
+| `size`       | `"sm" \| "md" \| "lg" \| "xl"`       | `"md"`      | Button size.                                          |
+| `isLoading`  | `boolean`                            | `false`     | Shows a spinner in place of the mark and disables it. |
+| `className`  | `string`                             | `undefined` | Additional CSS classes.                               |
+
+### Other exports
+
+`McidMark` is the MCID fingerprint mark as an SVG component, and `mcidButtonVariants` is the `cva` style function for the appearances.
