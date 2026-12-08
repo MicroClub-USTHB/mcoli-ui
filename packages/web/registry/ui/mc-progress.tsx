@@ -285,7 +285,7 @@ const stepVariants = cva(
     variants: {
       status: {
         completedBackground: 'bg-primary text-primary-foreground',
-        completedBorder: 'bg-white border-primary ',
+        completedBorder: 'bg-background border-primary',
         active: 'border-primary text-primary font-bold bg-background',
         inactive: 'border-muted text-muted-foreground bg-muted/30',
         outlinedCompleted: 'border-primary text-primary bg-background font-semibold',
