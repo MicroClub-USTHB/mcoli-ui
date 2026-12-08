@@ -177,6 +177,7 @@ function McDrawerNavItem({
 }: McDrawerNavItemProps) {
   return (
     <button
+      type="button"
       data-slot="drawer-nav-item"
       className={cn(
         'flex h-drawer-item w-full items-center justify-between rounded-xl',
